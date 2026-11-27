@@ -2834,5 +2834,26 @@ async function shareCompetition() {
 
 </div>
 
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () {
+        navigator.serviceWorker
+            .register("/service-worker.js")
+            .then(function (registration) {
+                console.log(
+                    "PWA Service Worker 注册成功：",
+                    registration.scope
+                );
+            })
+            .catch(function (error) {
+                console.error(
+                    "PWA 注册失败：",
+                    error
+                );
+            });
+    });
+}
+</script>
+    
 </body>
 </html>
